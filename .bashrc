@@ -4,6 +4,9 @@ set -o noclobber
 # Omarchy environment (OMARCHY_PATH + PATH), needed even for non-interactive shells
 [[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
 
+# Stop uv's (cargo-dist) installer from editing shell rc files
+export UV_NO_MODIFY_PATH=1
+
 # If not running interactively, don't do anything else (leave this above the rc source)
 [[ $- != *i* ]] && return
 
@@ -44,5 +47,3 @@ yv() {
 # Temporary aliases until I get used to the new ones
 alias pbcopy="wl-copy"
 alias pbpaste="wl-paste"
-
-. "$HOME/.local/share/../bin/env"
