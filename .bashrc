@@ -32,6 +32,10 @@ alias y="yadm"
 alias yg='lazygit --git-dir="$HOME/.local/share/yadm/repo.git" --work-tree="$HOME"'
 alias ys='yadm enter bash -i'
 
+## Opens Claude inside work dir (unalias first: Omarchy defines `c` as an alias)
+unalias c 2>/dev/null
+c() { cd ~/Work && claude "$@"; }
+
 ## Opens Neovim inside yadm
 yv() {
   yadm enter nvim "$@"
