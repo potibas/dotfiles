@@ -1,9 +1,4 @@
 {
-  "version": 1,
-  "idle": {
-    "screensaver": 150,
-    "lock": 300
-  },
   "bar": {
     "position": "top",
     "transparent": false,
@@ -28,9 +23,6 @@
           "verticalFormat": "HH\n—\nmm"
         },
         {
-          "id": "potibas.keyboard-layout"
-        },
-        {
           "id": "omarchy.weather"
         },
         {
@@ -40,6 +32,8 @@
           "id": "omarchy.system-update"
         }
       ],
+      "centerBegin": [],
+      "centerEnd": [],
       "right": [
         {
           "id": "omarchy.tray"
@@ -57,23 +51,32 @@
           "id": "omarchy.audio"
         },
         {
+          "id": "potibas.keyboard-layout"
+        },
+        {
           "id": "omarchy.power"
         },
         {
           "id": "omarchy.monitor"
         }
       ]
-    }
+    },
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "potibas.lock"
+  ],
+  "disabledPlugins": [
+    "omarchy.lock"
+  ],
+  "idle": {
+    "lock": 300,
+    "screensaver": 150
   },
   "plugins": [
     {
       "id": "potibas.lock"
     }
   ],
-  "disabledPlugins": [
-    "omarchy.lock"
-  ],
-  "cloneSourceRestores": [
-    "potibas.lock"
-  ]
+  "version": 1
 }
