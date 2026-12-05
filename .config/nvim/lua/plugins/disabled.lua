@@ -7,6 +7,7 @@ return {
     opts = {
       dashboard = { enabled = false },
       indent = { enabled = false },
+      notifier = { enabled = false }, -- plain vim.notify; read errors with :messages
     },
   }
 }
