@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Install GnuCash from Flathub (Arch Linux ARM has no native aarch64 package).
+# Unattended: the only possible prompt is sudo's password, needed only when
+# flatpak itself is missing.
+set -euo pipefail
+
+APP=org.gnucash.GnuCash
+REMOTE_URL=https://dl.flathub.org/repo/flathub.flatpakrepo
+
+if ! command -v flatpak >/dev/null 2>&1; then
+  echo "==> Installing flatpak (full system upgrade included, to avoid stale-mirror 404s)"
+  # -Syu instead of -S: refreshing without upgrading is an unsupported partial
+  # upgrade on Arch, and a stale package database makes mirrors return 404.
+  sudo pacman -Syu --needed --noconfirm flatpak
+fi
+
+echo "==> Adding Flathub remote (per-user)"
+flatpak remote-add --user --if-not-exists flathub "$REMOTE_URL"
+
+echo "==> Installing / updating $APP"
+flatpak install --user --noninteractive --assumeyes flathub "$APP"
+
+echo
+echo "Done. Launch with: flatpak run $APP"
+echo "If it doesn't show in the app launcher yet, log out and back in."
