@@ -1,25 +1,15 @@
 {
   "bar": {
-    "position": "top",
-    "transparent": false,
     "centerAnchor": "omarchy.clock",
     "layout": {
-      "left": [
-        {
-          "id": "omarchy.menu"
-        },
-        {
-          "id": "omarchy.workspaces"
-        }
-      ],
       "center": [
         {
           "id": "omarchy.indicators"
         },
         {
-          "id": "omarchy.clock",
           "format": "ddd d MMM HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
         },
         {
@@ -34,11 +24,20 @@
       ],
       "centerBegin": [],
       "centerEnd": [],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
+        }
+      ],
       "right": [
         {
           "id": "omarchy.tray",
           "pinned": [
-            "superwhisper"
+            "superwhisper",
+            "chrome_status_icon_1"
           ],
           "hidden": []
         },
@@ -52,6 +51,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
@@ -63,8 +65,11 @@
         {
           "id": "omarchy.monitor"
         }
-      ]
-    }
+      ],
+      "tray": []
+    },
+    "position": "top",
+    "transparent": false
   },
   "cloneSourceRestores": [
     "potibas.lock"
@@ -72,6 +77,9 @@
   "disabledPlugins": [
     "omarchy.lock"
   ],
+  "dock": {
+    "visibility": "hidden"
+  },
   "idle": {
     "lock": 300,
     "screensaver": 150
