@@ -14,10 +14,6 @@ export UV_NO_MODIFY_PATH=1
 # (don't mess with these directly, just overwrite them here!)
 source "$OMARCHY_PATH/default/bash/rc"
 
-# Flatpak
-export XDG_DATA_DIRS=$XDG_DATA_DIRS:/var/lib/flatpak/exports/share
-export XDG_DATA_DIRS=$XDG_DATA_DIRS:$HOME/.local/share/flatpak/exports/share
-
 ## Keep unlimited history in memory and in ~/.bash_history.
 HISTSIZE=-1
 HISTFILESIZE=-1
