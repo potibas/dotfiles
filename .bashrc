@@ -39,6 +39,9 @@ alias ys='yadm enter bash -i'
 unalias c 2>/dev/null
 c() { cd ~/Work && claude "$@"; }
 
+# gpg
+export GPG_TTY=$(tty)
+
 ## Opens Neovim inside yadm
 yv() {
   yadm enter nvim "$@"
