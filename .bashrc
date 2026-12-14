@@ -22,6 +22,9 @@ HISTFILESIZE=-1
 shopt -s histappend
 PROMPT_COMMAND="history -a; history -n; $PROMPT_COMMAND"
 
+# Composer
+export PATH="$PATH:$HOME/.config/composer/vendor/bin"
+
 ## Aliases
 alias d="docker"
 alias dust="dust --apparent-size"
