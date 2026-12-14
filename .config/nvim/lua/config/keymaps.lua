@@ -74,3 +74,8 @@ vim.keymap.set("n", "<leader>gx", function()
     end,
   })
 end, { desc = "Git Search Content History (All Branches)" })
+
+-- H/L jump to the first non-blank character / end of line, instead of LazyVim's
+-- default of switching to the previous/next buffer ([b and ]b still do that)
+vim.keymap.set({ "n", "x", "o" }, "H", "_", { desc = "First Non-Blank Character" })
+vim.keymap.set({ "n", "x", "o" }, "L", "$", { desc = "End of Line" })
