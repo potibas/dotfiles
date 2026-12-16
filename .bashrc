@@ -50,6 +50,11 @@ yv() {
   yadm enter nvim "$@"
 }
 
+## Opens gitg detached from the command-line
+gg() {
+  setsid -f gitg "${@:-.}" >/dev/null 2>&1;
+}
+
 # Temporary aliases until I get used to the new ones
 alias pbcopy="wl-copy"
 alias pbpaste="wl-paste"
