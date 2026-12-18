@@ -19,15 +19,6 @@ tags = "alternative rock,rock"
 homepage = "https://www.radiorock.com.br/"
 
 [[station]]
-name = "Rádio Band FM 96.1 FM"
-url = "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDFM_SPAAC"
-country = "Brazil"
-state = "Sao Paulo"
-codec = "FLV"
-tags = "pop"
-homepage = "https://www.band.uol.com.br/band-fm"
-
-[[station]]
 name = "Kiss FM São Paulo"
 url = "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_KISSFMAAC.aac?1655609055880"
 country = "Brazil"
@@ -55,3 +46,42 @@ bitrate = 64
 codec = "AAC+"
 tags = "chr,pop-rock,youth"
 homepage = "https://aovivo.radiomixfm.com.br/"
+
+[[station]]
+name = "Rádio BandNews SP 96.9 FM"
+url = "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_SPAAC"
+stationuuid = "56363d79-d9d7-40eb-9612-0ff1bcb0346a"
+country = "Brazil"
+state = "São Paulo"
+codec = "FLV"
+tags = "news,sports"
+homepage = "https://www.bandnewsfm.com.br/"
+
+[[station]]
+name = "BBC World Service"
+url = "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service"
+stationuuid = "598c4d0e-6b06-43fb-bff4-717c591213a9"
+country = "The United Kingdom Of Great Britain And Northern Ireland"
+bitrate = 56
+codec = "MP3"
+tags = "bbc"
+homepage = "https://www.bbc.co.uk/sounds/play/live:bbc_world_service"
+
+[[station]]
+name = "BBC Live News (128k)"
+url = "http://as-hls-ww-live.akamaized.net/pool_53367543/live/ww/bbc_sounds_news/bbc_sounds_news.isml/bbc_sounds_news-audio%3d128000.norewind.m3u8"
+stationuuid = "be2f9e99-7b30-4a19-a9a9-702a802bba08"
+country = "The United Kingdom Of Great Britain And Northern Ireland"
+codec = "UNKNOWN"
+tags = "news"
+homepage = "https://www.bbc.co.uk/sounds/play/live:bbc_sounds_news"
+
+[[station]]
+name = "CBN Floripa"
+url = "https://26673.live.streamtheworld.com/CBN_FLOAAC.aac"
+stationuuid = "68d4f434-4473-4c89-a21e-adcca9c2afdc"
+country = "Brazil"
+state = "Santa Catarina"
+bitrate = 64
+codec = "AAC+"
+homepage = "https://cbntotal.com.br/"
