@@ -55,6 +55,9 @@ gg() {
   setsid -f gitg "${@:-.}" >/dev/null 2>&1;
 }
 
+## makes a new directory and directly chdirs into it
+mkcd() { mkdir -p -- "$1" && cd -- "$1"; }
+
 # Temporary aliases until I get used to the new ones
 alias pbcopy="wl-copy"
 alias pbpaste="wl-paste"
