@@ -1,0 +1,45 @@
+.TH INSTALL-GNUCASH 1 2026-12-18 local "User Commands"
+.SH NAME
+install\-gnucash \- install or update GnuCash from Flathub
+.SH SYNOPSIS
+.B install\-gnucash
+.SH DESCRIPTION
+Installs the GnuCash accounting program
+.RB ( org.gnucash.GnuCash )
+from Flathub, for the current user only.
+Arch Linux ARM has no native aarch64 GnuCash package, so the Flatpak is
+used instead.
+.PP
+The steps are:
+.IP 1. 4
+If
+.B flatpak
+is missing, install it with
+.BR "sudo pacman \-Syu \-\-needed \-\-noconfirm flatpak" .
+This upgrades the whole system as well, because refreshing the package
+database without upgrading is an unsupported partial upgrade on Arch.
+.IP 2. 4
+Add the Flathub remote for the current user, if it is not there yet.
+.IP 3. 4
+Install GnuCash, or update it if it is already installed.
+.PP
+The only question it can ask is sudo's password, and only when flatpak
+has to be installed.
+Running it again updates GnuCash.
+.SH FILES
+.TP
+.I ~/.local/share/flatpak/
+Where the per\-user Flathub remote and GnuCash are installed.
+.SH NOTES
+Start GnuCash with
+.B flatpak run org.gnucash.GnuCash
+or from the app launcher.
+If it does not show in the launcher yet, log out and back in.
+.PP
+To remove it:
+.B flatpak uninstall \-\-user org.gnucash.GnuCash
+.SH EXIT STATUS
+0 on success, non\-zero if any step fails.
+.SH SEE ALSO
+.BR flatpak (1),
+.BR pacman (8)

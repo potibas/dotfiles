@@ -1,0 +1,60 @@
+.TH SAFE-EJECT 1 2026-12-18 local "User Commands"
+.SH NAME
+safe\-eject \- unmount and power off a USB drive so it can be unplugged
+.SH SYNOPSIS
+.B safe\-eject
+.RB [ \-\-dry\-run ]
+.RI [ device ]
+.br
+.B safe\-eject \-\-list
+.SH DESCRIPTION
+Unmounts every mounted filesystem on a USB drive, then powers the drive
+off through UDisks.
+Once it reports success the drive can be unplugged without losing data.
+.PP
+.I device
+is the whole drive, for example
+.BR /dev/sdd ,
+not a partition.
+If it is left out and only one USB drive is attached, that drive is
+ejected without asking.
+With several, they are listed and you choose one by number; when not
+run from a terminal, you must name the drive instead.
+.SH OPTIONS
+.TP
+.B \-\-list
+List attached USB drives with their model, size and mount points, and
+exit.
+.TP
+.B \-\-dry\-run
+Print the unmount and power\-off commands without running them.
+.TP
+.BR \-h ", " \-\-help
+Print a short usage message.
+.SH SAFETY
+Unmounts are never forced: if a filesystem is busy, the script stops
+before powering the drive off and says the drive is not confirmed safe to
+unplug.
+Close whatever is using the drive and run it again.
+.PP
+The script refuses a drive that holds active swap or a system mount
+point
+.RB ( / ,
+.BR /boot ,
+.BR /home ,
+and so on).
+.PP
+If the selected drive was unplugged or swapped for another one while you
+were choosing, nothing is done.
+.SH EXIT STATUS
+0 on success, 1 on any error, 2 for invalid arguments, 130 if cancelled.
+.SH EXAMPLES
+.EX
+safe\-eject \-\-list
+safe\-eject
+safe\-eject \-\-dry\-run /dev/sdd
+.EE
+.SH SEE ALSO
+.BR clean\-usb\-stick (1),
+.BR udisksctl (1),
+.BR lsblk (8)

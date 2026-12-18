@@ -1,0 +1,90 @@
+.TH SETUP-GDRIVE 1 2026-12-18 local "User Commands"
+.SH NAME
+setup\-gdrive \- mount Google Drive at ~/gdrive with rclone
+.SH SYNOPSIS
+.B setup\-gdrive
+.RI [ credentials.json ]
+.br
+.B setup\-gdrive
+.BR \-h | \-\-help
+.SH DESCRIPTION
+Restores the Google Drive mount after the dotfiles are installed on a
+machine.
+Google Drive is mounted at
+.I ~/gdrive
+by a systemd user service, which starts at boot and keeps running after
+you log out.
+.PP
+.I credentials.json
+is a Google OAuth client file of type \(lqDesktop app\(rq, downloaded from
+the Google Cloud Console.
+If it is not given, the script asks for its path.
+The file is checked before anything is installed or changed, and its
+secrets are never printed.
+.PP
+The steps are:
+.IP 1. 4
+Install
+.B rclone
+and
+.B fuse3
+if they are missing.
+.IP 2. 4
+Check that the companion dotfiles listed under FILES are present.
+.IP 3. 4
+Add a remote named
+.B gdrive
+to the rclone configuration, and create
+.IR ~/gdrive .
+.IP 4. 4
+Enable lingering for your user, then enable and start the mount service
+and the daily authorization check.
+.IP 5. 4
+Run the authorization check once.
+On first setup it opens Google's sign\-in page in your browser.
+.PP
+Running it again is safe: an existing
+.B gdrive
+remote with the same credentials is kept as it is.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Print a short usage message.
+.SH FILES
+.TP
+.I ~/.config/rclone/rclone.conf
+rclone configuration holding the
+.B gdrive
+remote and its tokens (mode 600).
+.TP
+.I ~/.local/bin/rclone\-gdrive\-check\-auth
+Checks that Drive is reachable, and asks you to sign in again only when
+Google rejects the stored token.
+.TP
+.I ~/.config/systemd/user/rclone\-gdrive.service
+The mount itself.
+.TP
+.I ~/.config/systemd/user/rclone\-gdrive\-auth.service
+.TQ
+.I ~/.config/systemd/user/rclone\-gdrive\-auth.timer
+Run the authorization check daily, or at the next boot if a day was
+missed.
+.SH DIAGNOSTICS
+The script refuses to run as root, if
+.I ~/gdrive
+exists and is not empty, or if a
+.B gdrive
+remote already exists with different credentials.
+To switch Google accounts, back up and remove that remote first.
+.PP
+If sign\-in fails, see:
+.PP
+.EX
+journalctl \-\-user \-u rclone\-gdrive\-auth.service
+.EE
+.SH EXIT STATUS
+0 when Drive is mounted, 1 on any error.
+.SH SEE ALSO
+.BR rclone (1),
+.BR systemctl (1),
+.BR loginctl (1)

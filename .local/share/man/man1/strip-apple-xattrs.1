@@ -1,0 +1,61 @@
+.TH STRIP-APPLE-XATTRS 1 2026-12-18 local "User Commands"
+.SH NAME
+strip\-apple\-xattrs \- remove macOS metadata from a folder tree
+.SH SYNOPSIS
+.B strip\-apple\-xattrs
+.RB [ \-\-apply ]
+.I folder
+.SH DESCRIPTION
+Walks
+.I folder
+and everything below it, and removes the metadata macOS leaves behind:
+.IP \(bu 2
+extended attributes whose names start with
+.B com.apple.
+or
+.B user.com.apple.
+(quarantine flags, Finder info, resource forks and the like);
+.IP \(bu 2
+files named
+.B .DS_Store
+or starting with
+.B ._
+(AppleDouble files).
+.PP
+By default nothing is changed: every attribute and file that would be
+removed is listed, followed by a summary.
+Add
+.B \-\-apply
+to remove them.
+.PP
+Only regular files and directories are touched.
+Symbolic links are never followed or changed, and
+.I folder
+itself must not be a symbolic link.
+.SH OPTIONS
+.TP
+.B \-\-apply
+Actually remove the attributes and delete the metadata files.
+.TP
+.BR \-h ", " \-\-help
+Print a short usage message.
+.SH NOTES
+Files are picked by name only.
+A file of your own whose name starts with
+.B ._
+is deleted too, so check the preview before using
+.BR \-\-apply .
+.SH EXIT STATUS
+0 on success, 1 if any file could not be read or changed (each is
+reported on standard error), 2 for invalid arguments.
+.SH EXAMPLES
+Preview, then clean a copied folder:
+.PP
+.EX
+strip\-apple\-xattrs ~/Photos/from\-mac
+strip\-apple\-xattrs \-\-apply ~/Photos/from\-mac
+.EE
+.SH SEE ALSO
+.BR getfattr (1),
+.BR setfattr (1),
+.BR xattr (7)

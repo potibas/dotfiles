@@ -1,0 +1,44 @@
+.TH PKGINSTALL 1 2026-12-18 local "User Commands"
+.SH NAME
+pkginstall \- install every package in the personal package list
+.SH SYNOPSIS
+.B pkginstall
+.SH DESCRIPTION
+Installs every package named in
+.I ~/.config/pacman/pkglist.txt
+with
+.BR yay ,
+so a freshly installed machine gets the same software as this one.
+Packages from the official repositories and from the AUR are both
+supported.
+.PP
+Packages that are already installed are skipped
+.RB ( \-\-needed ),
+so it is safe to run again after adding a line to the list.
+It runs unattended: the sudo password is asked for once and kept alive
+for the whole run
+.RB ( \-\-sudoloop ),
+and every other question is answered with its default
+.RB ( \-\-noconfirm ).
+.SH FILES
+.TP
+.I ~/.config/pacman/pkglist.txt
+One package name per line.
+Comments are not supported: every word is taken as a package name.
+.SH NOTES
+The package databases are not refreshed first.
+If the list contains packages newer than your last update, mirrors may
+answer with 404 errors; run
+.B yay \-Syu
+and try again.
+.PP
+Because of
+.BR \-\-noconfirm ,
+AUR packages are built without showing you their PKGBUILD.
+Only add AUR packages you trust to the list.
+.SH EXIT STATUS
+The exit status of
+.BR yay .
+.SH SEE ALSO
+.BR yay (8),
+.BR pacman (8)

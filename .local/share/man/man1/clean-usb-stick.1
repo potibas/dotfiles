@@ -1,0 +1,66 @@
+.TH CLEAN-USB-STICK 1 2026-12-18 local "User Commands"
+.SH NAME
+clean\-usb\-stick \- wipe a USB stick and reformat it as one exFAT partition
+.SH SYNOPSIS
+.B clean\-usb\-stick
+.RI [ device ]
+.SH DESCRIPTION
+Erases a USB stick and leaves it with a single exFAT partition, readable
+on Linux, macOS and Windows.
+.PP
+.I device
+is the whole disk, for example
+.BR /dev/sdb .
+If it is left out, the attached USB disks are found automatically: with
+one, it is used; with several, you pick one from a list.
+.PP
+The steps are:
+.IP 1. 4
+Show the disk's partitions and ask you to type
+.B YES
+to confirm.
+.IP 2. 4
+Ask for the new volume label (1 to 11 characters) and whether to
+zero\-fill the stick first.
+.IP 3. 4
+Unmount its partitions and erase all filesystem and partition\-table
+signatures.
+.IP 4. 4
+Optionally overwrite the whole stick with zeros.
+This is slow, but prevents old files from being recovered.
+.IP 5. 4
+Create an MBR partition table with one partition and format it as exFAT.
+.SH SAFETY
+The script refuses to touch any device that is not a block device, not
+connected by USB, not a whole disk, or reports a size of 0 (no media or a
+dead stick).
+Internal disks are therefore never offered and never accepted.
+.PP
+Nothing is changed until you type
+.BR YES .
+.SH REQUIREMENTS
+.BR lsblk ,
+.BR wipefs ,
+.BR sfdisk ,
+.B mkfs.exfat
+(from exfatprogs),
+.BR udisksctl ,
+and sudo rights.
+.SH NOTES
+The partition table is MBR for compatibility with cameras, TVs and car
+stereos.
+This limits the stick to 2 TiB.
+.PP
+Unplug and replug the stick afterwards to have it mounted.
+.SH EXIT STATUS
+0 on success, 1 if a check fails or you cancel.
+.SH EXAMPLES
+.EX
+clean\-usb\-stick
+clean\-usb\-stick /dev/sdb
+.EE
+.SH SEE ALSO
+.BR safe\-eject (1),
+.BR lsblk (8),
+.BR wipefs (8),
+.BR mkfs.exfat (8)

@@ -1,0 +1,86 @@
+.TH GIT-TRACK-REMOTES 1 2026-12-18 local "User Commands"
+.SH NAME
+git\-track\-remotes \- create a local tracking branch for every remote branch
+.SH SYNOPSIS
+.B git track\-remotes
+.RB [ \-n | \-\-dry\-run ]
+.RB [ \-u | \-\-update ]
+.RB [ \-h ]
+.SH DESCRIPTION
+Runs
+.BR "git fetch \-\-all \-\-prune" ,
+then creates a local branch named
+.IB remote \- branch
+for every branch of every remote, set to track it.
+For example,
+.B origin/feature/x
+becomes the local branch
+.BR origin\-feature/x .
+.PP
+Symbolic refs such as
+.B origin/HEAD
+are skipped.
+An existing local branch is never recreated or reset.
+.SH OPTIONS
+.TP
+.BR \-n ", " \-\-dry\-run
+Fetch, then print what would be created or updated without changing any
+local branch.
+.TP
+.BR \-u ", " \-\-update
+Also fast\-forward existing
+.IB remote \- branch
+branches to their remote branch.
+A branch is only moved if it tracks that exact remote branch, is not
+checked out in any worktree, and can be fast\-forwarded.
+A branch that has diverged is reported and left alone, so local commits
+are never lost.
+.TP
+.B \-h
+Print a short usage summary.
+Use
+.B \-h
+rather than
+.BR \-\-help :
+git turns
+.B git track\-remotes \-\-help
+into
+.BR "man git\-track\-remotes" ,
+which opens this page.
+.SH NOTES
+Branches are never deleted.
+When a remote branch goes away, its local copy stays until you remove it
+with
+.BR "git branch \-d" .
+.PP
+Names can collide: remote
+.B a
+with branch
+.B b\-c
+and remote
+.B a\-b
+with branch
+.B c
+both map to
+.BR a\-b\-c .
+Whichever is created first keeps the name; the other is reported as
+\(lqexists but does not track\(rq and skipped.
+.SH EXIT STATUS
+0 on success, 1 outside a git repository, 2 for an unknown option.
+If the fetch fails, the script stops with git's exit status.
+.SH EXAMPLES
+Preview what would be created:
+.PP
+.EX
+git track\-remotes \-n
+.EE
+.PP
+Create missing branches and bring existing ones up to date:
+.PP
+.EX
+git track\-remotes \-u
+.EE
+.SH SEE ALSO
+.BR git\-fetch (1),
+.BR git\-branch (1),
+.BR git\-worktree (1)
