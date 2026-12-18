@@ -1,9 +1,12 @@
-eq_preset = "Rock"
-eq = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-
+eq = [4, 4, 2, -1, -2, 2, 4, 5, 5, 5]
+eq_preset = "Custom"
+provider = 'radio'
+show_metadata = true
+shuffle = false
+speed = 1.00
 theme = ""
-shuffle = true
 visualizer = "ClassicPeak"
+
 [radio]
 country = "BR"
 
