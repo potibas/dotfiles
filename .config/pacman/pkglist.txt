@@ -4,4 +4,5 @@ dust
 git-delta
 pv
 smartmontools
+tree
 yadm
