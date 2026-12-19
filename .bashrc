@@ -58,6 +58,9 @@ gg() {
 ## makes a new directory and directly chdirs into it
 mkcd() { mkdir -p -- "$1" && cd -- "$1"; }
 
+## Laravel sail
+alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
+
 # Temporary aliases until I get used to the new ones
 alias pbcopy="wl-copy"
 alias pbpaste="wl-paste"
