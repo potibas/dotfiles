@@ -78,9 +78,10 @@
     s = show --stat
     sl = stash list
     sp = stash pop
-    ss = stash push -S
+    sa = stash push -a
     squash = commit --amend --no-edit
     st = status
+    ss = status --short
     undo = reset HEAD^
 
     # Colored logs
