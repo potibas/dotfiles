@@ -5,3 +5,5 @@ vim.opt.relativenumber = true
 
 vim.g.autoformat = false
 vim.opt.conceallevel = 0
+
+vim.g.lazyvim_php_lsp = "intelephense"
