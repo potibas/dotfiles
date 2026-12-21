@@ -85,3 +85,14 @@ state = "Santa Catarina"
 bitrate = 64
 codec = "AAC+"
 homepage = "https://cbntotal.com.br/"
+
+[[station]]
+name = "Virgin Radio Rock '70"
+url = "http://icy.unitedradio.it/VirginRock70.mp3"
+stationuuid = "9619ec45-0601-11e8-ae97-52543be04c81"
+country = "Italy"
+state = "Lombardia"
+bitrate = 128
+codec = "MP3"
+tags = "70s,classic rock,mediaset"
+homepage = "http://www.virginradio.it/sezioni/1162/virgin-radio-rock-70"
