@@ -50,6 +50,18 @@ yv() {
   yadm enter nvim "$@"
 }
 
+## Opens lazygit but refuses if inside merge/cherry-pick/rebase/revert
+lazygit() {
+  local s
+  for s in MERGE_HEAD rebase-merge rebase-apply CHERRY_PICK_HEAD REVERT_HEAD; do
+    if [[ -e "$(git rev-parse --git-path "$s" 2>/dev/null)" ]]; then
+      echo "lazygit: not opening, operation in progress ($s). See: git status" >&2
+      return 1
+    fi
+  done
+  PATH="$HOME/.local/lib/lazygit-guard:$PATH" command lazygit "$@"
+}
+
 ## Opens gitg detached from the command-line
 gg() {
   setsid -f gitg "${@:-.}" >/dev/null 2>&1;

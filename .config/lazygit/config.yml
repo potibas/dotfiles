@@ -1,0 +1,65 @@
+git:
+  autoRefresh: false                           # background refresh if repo changes in other windows
+  autoForwardBranches: none                    # moves main/master after a fetch
+  autoStageResolvedConflicts: false            # don't "auto stage" anythning thanks
+  disableForcePushing: true                    # Force push on the command line and with care.
+
+gui:
+  showFileTree: false
+
+os:
+  editPreset: nvim
+
+keybinding:
+    universal:
+        pushFiles: <disabled>                  # P
+        pullFiles: <disabled>                  # p
+        createRebaseOptionsMenu: <disabled>    # m: continue/abort/skip
+        undo: <disabled>                       # z: moves refs via the reflog
+        redo: <disabled>                       # Z
+    files:
+        fetch: <disabled>                      # f
+        stashAllChanges: <disabled>            # s
+        viewStashOptions: <disabled>           # S
+        openMergeOptions: <disabled>           # M
+        viewResetOptions: <disabled>           # D: includes nuking the working tree
+        amendLastCommit: <disabled>            # A
+        commitChangesWithoutHook: <disabled>   # w
+    branches:
+        fetchRemote: <disabled>                # f
+        fastForward: <disabled>                # f
+        pushTag: <disabled>                    # P
+        rebaseBranch: <disabled>               # r
+        mergeIntoCurrentBranch: <disabled>     # M
+        setUpstream: <disabled>                # u
+        forceCheckoutBranch: <disabled>        # F: discards changes
+        moveCommitsToNewBranch: <disabled>     # N
+        viewGitFlowOptions: <disabled>         # i
+        createPullRequest: <disabled>          # o
+        viewPullRequestOptions: <disabled>     # O
+    commits:                                   # mostly history rewriting
+        startInteractiveRebase: <disabled>     # i
+        squashDown: <disabled>                 # s
+        markCommitAsFixup: <disabled>          # f
+        setFixupMessage: <disabled>            # c
+        createFixupCommit: <disabled>          # F
+        squashAboveCommits: <disabled>         # S
+        moveDownCommit: <disabled>             # ctrl+j
+        moveUpCommit: <disabled>               # ctrl+k
+        amendToCommit: <disabled>              # A
+        resetCommitAuthor: <disabled>          # a
+        renameCommit: <disabled>               # r
+        renameCommitWithEditor: <disabled>     # R
+        pickCommit: <disabled>                 # p
+        markCommitAsBaseForRebase: <disabled>  # B
+        viewResetOptions: <disabled>           # g: soft/mixed/hard reset
+        revertCommit: <disabled>               # t
+        cherryPickCopy: <disabled>             # C
+        pasteCommits: <disabled>               # V
+        viewBisectOptions: <disabled>          # b
+    stash:
+        popStash: <disabled>                   # g
+    commitFiles:
+        checkoutCommitFile: <disabled>         # c: overwrites your local file
+
+promptToReturnFromSubprocess: false
