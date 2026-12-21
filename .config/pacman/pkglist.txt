@@ -2,6 +2,7 @@ bind
 duf
 dust
 git-delta
+lazydocker
 pv
 smartmontools
 tree
